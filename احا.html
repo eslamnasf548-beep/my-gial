@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>هدف ٢ مليون جنيه</title>
+<meta name="claude:search" content="تطبيق فريلانس بالعربية لتتبع الشغل والعملاء والمدفوعات حتى الوصول لهدف ١٠٠٠٠ جنيه. تضيف شغلة بسعر العميل وتعلّمها مدفوعة، ويظهر لك شريط التقدم والمتبقي. يشبه متتبع دخل أو دفتر حسابات بسيط.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF3F1;--card:#fff;--ink:#14212B;--mute:#5E6F7A;--line:#D9E2DF;--g:#0B6B54;--gsoft:#D4EBE3;--amb:#B26B00;--ambsoft:#FBEBCB;--red:#B3261E;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1A18;--card:#16262A;--ink:#E8F0EE;--mute:#9DB0AB;--line:#27403C;--g:#4CC9A3;--gsoft:#1B3A33;--amb:#F0B84A;--ambsoft:#3A2E12;--red:#FF8A80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1A18;--card:#16262A;--ink:#E8F0EE;--mute:#9DB0AB;--line:#27403C;--g:#4CC9A3;--gsoft:#1B3A33;--amb:#F0B84A;--ambsoft:#3A2E12;--red:#FF8A80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.6}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:20px;font-weight:800;margin:0 0 14px}
+.hero{background:var(--g);color:#fff;border-radius:18px;padding:20px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{color:#06231C}}
+.gf{grid-template-columns:1fr auto;margin-bottom:12px}
+.big{font-size:44px;font-weight:800;line-height:1.1}
+.big small{font-size:16px;font-weight:600;margin-inline-start:6px}
+.bar{height:12px;background:rgba(255,255,255,.28);border-radius:99px;margin:14px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;border-radius:99px;transition:width .5s}
+.sub{font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.st b{display:block;font-size:20px}.st span{font-size:13px;color:var(--mute)}
+.st.p b{color:var(--amb)}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px}
+input,select{font:inherit;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--g);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.add{font:inherit;font-weight:800;border:0;border-radius:10px;padding:12px;background:var(--g);color:#fff;cursor:pointer}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .add{color:#06231C}}
+h2{font-size:16px;margin:22px 0 8px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.job .i{flex:1;min-width:0}.job .i b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.job .i span{font-size:13px;color:var(--mute)}
+.job .i a{display:block;font-size:13px;color:var(--g);text-decoration:none;direction:ltr;text-align:right}
+.amt{font-weight:800;white-space:nowrap}
+.tag{font:inherit;font-size:12px;font-weight:600;border:0;border-radius:99px;padding:5px 10px;cursor:pointer;background:var(--ambsoft);color:var(--amb)}
+.tag.paid{background:var(--gsoft);color:var(--g)}
+.del{font:inherit;border:0;background:none;color:var(--red);cursor:pointer;padding:4px 6px;font-size:18px}
+.empty{color:var(--mute);text-align:center;padding:22px 10px;border:1px dashed var(--line);border-radius:14px}
+.job{flex-wrap:wrap}
+.det{flex-basis:100%;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--mute)}
+.mn{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+.mn label{display:flex;align-items:center;gap:6px}
+.gi{width:90px;padding:6px 8px}
+.rem{color:var(--amb);font-weight:600}
+.rem.ok{color:var(--g)}
+.late{color:var(--red);font-weight:600}
+.lb{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.wa{color:var(--g);font-weight:600;text-decoration:none}
+details{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+summary{cursor:pointer;font-weight:600}
+textarea{font:inherit;font-size:12px;width:100%;height:110px;margin:10px 0;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);direction:ltr}
+.bk{display:flex;gap:8px}.bk button{flex:1}
+.msg{font-size:13px;color:var(--mute);margin:8px 0 0}
+.alert{background:var(--ambsoft);color:var(--red);border-radius:14px;padding:10px 12px;font-weight:600;margin-top:12px}
+.det .tag{justify-self:start}
+#sf{margin-bottom:10px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;display:grid;gap:8px;font-size:13px;color:var(--mute)}
+.cc .top{display:flex;justify-content:space-between;align-items:center;color:var(--ink);font-size:16px}
+.cs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cs b{color:var(--ink)}
+.cj{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:6px}
+.nt{height:64px;margin:0;direction:rtl}
+.cc a.wa{margin-inline-end:14px}
+#clist{margin-top:10px}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pb{background:var(--gsoft);color:var(--g);border-radius:12px;padding:10px;display:grid}
+.pb b{font-size:20px;color:inherit}
+.pb.r{background:var(--ambsoft);color:var(--amb)}
+.pb.r.ok{background:var(--gsoft);color:var(--g)}
+.pbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--g);border-radius:99px}
+.alert.ok{background:var(--gsoft);color:var(--g)}
+.gl{grid-column:1/-1}
+.plog{display:grid;gap:2px}
+.pay{display:grid;grid-template-columns:1fr 1fr auto;gap:6px}
+.pay input{padding:6px 8px;min-width:0}
+.lt{background:var(--ambsoft);border-radius:10px;padding:8px 10px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.lt .wa{color:var(--red)}
+.win{display:none;margin-top:12px;background:var(--gsoft);color:var(--g);border-radius:14px;padding:12px;font-weight:800;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>هدفي: <span id="gt">٢٬٠٠٠٬٠٠٠</span> جنيه</h1>
+<form id="gf" class="gf"><input id="goal" type="number" inputmode="numeric" min="1" placeholder="الهدف بالجنيه" required><button class="add" type="submit">غيّر الهدف</button><label class="lb gl">تاريخ عايز توصل فيه للهدف<input id="gdate" type="date"></label></form>
+
+<section class="hero">
+  <div class="big"><span id="paid">٠</span><small>جنيه مستلم</small></div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="sub"><span id="pct">٠٪</span><span id="left">المتبقي ١٠٬٠٠٠ جنيه</span></div>
+</section>
+<div class="alert ok" id="dl" hidden></div>
+<div class="win" id="win">وصلت للهدف! مبروك.</div>
+
+<div class="alert" id="al" hidden></div>
+<div class="stats">
+  <div class="st p"><b id="pend">٠</b><span>مستحق عند العملاء</span></div>
+  <div class="st"><b id="need">٠</b><span>لسه محتاج شغل بقيمة</span></div>
+</div>
+
+<form id="f">
+  <input id="client" list="cl" placeholder="اسم العميل" required maxlength="40">
+  <input id="phone" type="tel" inputmode="tel" placeholder="رقم العميل (اختياري)" maxlength="20">
+  <input id="svc" placeholder="الخدمة (تصميم لوجو، ترجمة…)" required maxlength="60">
+  <div class="row">
+    <input id="amount" type="number" inputmode="numeric" min="1" placeholder="السعر الكلي" required>
+    <input id="got" type="number" inputmode="numeric" min="0" placeholder="دفع كام؟ (مقدّم)">
+  </div>
+  <label class="lb">موعد دفع الباقي<input id="due" type="date"></label>
+  <label class="lb">موعد تسليم المشروع<input id="deliver" type="date"></label>
+  <button class="add" id="sb" type="submit">أضف الشغلة</button>
+  <button class="tag" id="cn" type="button" hidden>إلغاء التعديل</button>
+</form>
+
+<h2>شغلي</h2>
+<div class="row" id="sf"><select id="sort"><option value="new">الأحدث</option><option value="deliver">أقرب تسليم</option><option value="due">أقرب دفع</option></select><select id="flt"><option value="all">الكل</option><option value="open">لسه عليهم باقي</option><option value="late">المتأخر</option><option value="done">خلصت</option></select></div>
+<div id="list"></div>
+<h2>عملائي</h2>
+<form id="cf"><input id="cname" placeholder="اسم عميل جديد" required maxlength="40"><input id="cphone" type="tel" inputmode="tel" placeholder="رقمه" maxlength="20"><textarea id="cnotes" class="nt" placeholder="ملاحظات (إيميل، عنوان، أي تفاصيل)" maxlength="500"></textarea><button class="add" type="submit">أضف العميل</button></form>
+<div id="clist"></div>
+<datalist id="cl"></datalist>
+<details><summary>نسخة احتياطية</summary>
+<textarea id="bk" aria-label="بيانات النسخة الاحتياطية" placeholder="هنا تظهر بياناتك، أو الصق نسخة قديمة"></textarea>
+<div class="bk"><button class="add" id="ex" type="button">اعرض بياناتي</button><button class="add" id="im" type="button">استرجع من النص</button></div>
+<p class="msg" id="bm">اضغط اعرض بياناتي وانسخ النص واحفظه في ملاحظاتك. للاسترجاع الصقه هنا واضغط استرجع. الاسترجاع بيستبدل بياناتك الحالية.</p></details>
+</main>
+
+<script>
+(function(){
+var GOAL=2000000,KEY='freelance10k',GKEY='freelance10kGoal',jobs=[],clients=[],GDATE='',DKEY='freelance10kDate',CKEY='freelance10kClients',ed=null;
+var $=function(i){return document.getElementById(i)};
+var nf=new Intl.NumberFormat('ar-EG');
+function load(){try{var g=parseInt(localStorage.getItem(GKEY),10);if(g>0)GOAL=g}catch(e){}try{GDATE=localStorage.getItem(DKEY)||''}catch(e){}try{var cr=localStorage.getItem(CKEY);if(cr){var ca=JSON.parse(cr);if(Array.isArray(ca))clients=ca}}catch(e){}try{var r=localStorage.getItem(KEY);if(r){var a=JSON.parse(r);if(Array.isArray(a))jobs=a.map(function(j){if(typeof j.got!=='number')j.got=j.paid?j.amount:0;return j})}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(jobs))}catch(e){}}
+function pad(n){return n<10?'0'+n:''+n}
+function fd(d){try{return new Date(d+'T00:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long'})}catch(e){return d}}
+function wl(j,rem){var p=(j.phone||'').replace(/\D/g,'');if(!p||rem<=0)return '';if(p.indexOf('00')===0)p=p.slice(2);else if(p.charAt(0)==='0')p='20'+p.slice(1);var m='أهلاً '+j.client+'، تذكير بسيط بباقي '+j.svc+': '+rem+' جنيه'+(j.due?' بتاريخ '+fd(j.due):'')+'. شكراً.';return '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+p+'?text='+encodeURIComponent(m)+'">ذكّره بالواتساب</a>'}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function render(){
+  var paid=0,pend=0,t=new Date(),today=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());
+  jobs.forEach(function(j){paid+=j.got;pend+=j.amount-j.got});
+  var left=Math.max(GOAL-paid,0),pct=Math.min(Math.round(paid/GOAL*100),100);
+  $('paid').textContent=nf.format(paid);
+  $('gt').textContent=nf.format(GOAL);document.title='هدفي: '+nf.format(GOAL)+' جنيه';
+  $('goal').placeholder='الهدف الحالي '+nf.format(GOAL);
+  $('fill').style.width=pct+'%';
+  $('pct').textContent=nf.format(pct)+'٪';
+  $('left').textContent='المتبقي '+nf.format(left)+' جنيه';
+  $('pend').textContent=nf.format(pend)+' جنيه';
+  $('need').textContent=nf.format(Math.max(left-pend,0))+' جنيه';
+  $('win').style.display=paid>=GOAL?'block':'none';
+  var lc=0,la=0;jobs.forEach(function(j){var r=j.amount-j.got;if(r>0&&j.due&&j.due<today){lc++;la+=r}});
+  var dl=$('dl'),l0=Math.max(GOAL-paid,0);
+  if(GDATE&&l0>0){var dd=Math.round((new Date(GDATE+'T00:00:00')-new Date(today+'T00:00:00'))/864e5);dl.hidden=false;dl.textContent=dd>0?'محتاج تجيب '+nf.format(Math.ceil(l0/dd))+' جنيه في اليوم لمدة '+nf.format(dd)+' يوم عشان توصل للهدف':dd===0?'النهارده آخر يوم! باقي '+nf.format(l0)+' جنيه':'الموعد عدّى بـ '+nf.format(-dd)+' يوم، لسه باقي '+nf.format(l0)+' جنيه'}else dl.hidden=true;
+  $('gdate').value=GDATE;
+  $('al').hidden=!lc;if(lc)$('al').textContent='عندك '+nf.format(lc)+' شغلة متأخرة، باقي عليها '+nf.format(la)+' جنيه';
+  var h='';
+  var fl=$('flt').value,so=$('sort').value,idx=[];
+  jobs.forEach(function(j,k){var r=j.amount-j.got,l=r>0&&j.due&&j.due<today;if(fl==='open'&&r<=0)return;if(fl==='late'&&!l)return;if(fl==='done'&&r>0)return;idx.push(k)});
+  if(so!=='new')idx.sort(function(a,b){var x=jobs[a][so]||'9999',y=jobs[b][so]||'9999';return x<y?-1:x>y?1:a-b});
+  if(!jobs.length)h='<div class="empty">لسه مفيش شغلات. أضف أول عميل من الأعلى.</div>';
+  idx.forEach(function(i){var j=jobs[i],rem=j.amount-j.got,late=rem>0&&j.due&&j.due<today;
+    h+='<div class="job"><div class="i"><b>'+esc(j.client)+'</b><span>'+esc(j.svc)+'</span>'+(j.phone?'<a href="tel:'+j.phone.replace(/[^0-9+]/g,'')+'">'+esc(j.phone)+'</a>':'')+'</div>'+
+    '<span class="amt">'+nf.format(j.amount)+'</span>'+
+    ''+
+    '<button class="del" data-d="'+i+'" aria-label="حذف">×</button>'+
+    '<div class="det"><div class="mn"><span>دفع <b>'+nf.format(j.got)+'</b> جنيه</span><span class="rem'+(rem<=0?' ok':'')+'">'+(rem<=0?'تم السداد كله':'باقي '+nf.format(rem)+' جنيه')+'</span></div>'+
+    (j.pays&&j.pays.length?'<div class="plog">'+j.pays.map(function(p){return '<span>'+fd(p.d)+': '+nf.format(p.a)+' جنيه'+(p.adj?' (تعديل)':'')+'</span>'}).join('')+'</div>':'')+
+    (rem>0?'<div class="pay"><input class="pa" type="number" min="1" inputmode="numeric" placeholder="دفعة جديدة"><input class="pd" type="date" value="'+today+'"><button class="tag" data-p="'+i+'">سجّل دفعة</button></div>':'')+
+    (j.due?'<span'+(late?' class="late"':'')+'>موعد دفع الباقي: '+fd(j.due)+(late?' (متأخر)':'')+'</span>':'')+
+    (j.deliver?'<span>موعد التسليم: '+fd(j.deliver)+'</span>':'')+
+    '<button class="tag" data-e="'+i+'">تعديل</button>'+jx(j,i,rem,late)+(rem>0?'<button class="tag" data-t="'+i+'">العميل سدّد الباقي</button>':'')+'</div></div>';
+  });
+  if(jobs.length&&!idx.length)h='<div class="empty">مفيش شغلات في الفلتر ده.</div>';
+  $('list').innerHTML=h;renderClients();
+}
+$('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var a=parseInt($('amount').value,10);
+  if(!a||a<1)return;
+  var o={client:$('client').value.trim(),phone:$('phone').value.trim(),svc:$('svc').value.trim(),amount:a,got:Math.min(Math.max(parseInt($('got').value,10)||0,0),a),due:$('due').value,deliver:$('deliver').value};ensureC(o);if(ed!==null){var old=jobs[ed],df=o.got-old.got;o.pays=(old.pays||[]).slice();o.done=old.done;if(df)o.pays.push({d:td(),a:df,adj:true});jobs[ed]=o;cancelEdit()}else{if(o.got>0)o.pays=[{d:td(),a:o.got}];jobs.unshift(o)}
+  save();render();this.reset();
+});
+$('list').addEventListener('click',function(e){
+  var t=e.target.getAttribute('data-t'),d=e.target.getAttribute('data-d');
+  var ff=e.target.getAttribute('data-f');
+  if(ff!==null){jobs[ff].done=true;save();render();return}
+  var pp=e.target.getAttribute('data-p');
+  if(pp!==null){var bx=e.target.parentNode,jp=jobs[pp],pa=parseInt(bx.querySelector('.pa').value,10)||0,pdt=bx.querySelector('.pd').value||td();pa=Math.min(pa,jp.amount-jp.got);if(pa>0){jp.got+=pa;(jp.pays=jp.pays||[]).push({d:pdt,a:pa});save();render()}return}
+  var ee=e.target.getAttribute('data-e');
+  if(ee!==null){var j=jobs[ee];ed=+ee;$('client').value=j.client;$('phone').value=j.phone||'';$('svc').value=j.svc;$('amount').value=j.amount;$('got').value=j.got;$('due').value=j.due||'';$('deliver').value=j.deliver||'';$('sb').textContent='احفظ التعديل';$('cn').hidden=false;$('f').scrollIntoView({behavior:'smooth'});$('client').focus();return}
+  if(t!==null){var jt=jobs[t],r0=jt.amount-jt.got;if(r0>0){jt.got=jt.amount;(jt.pays=jt.pays||[]).push({d:td(),a:r0})}save();render()}
+  else if(d!==null){jobs.splice(d,1);cancelEdit();save();render()}
+});
+$('list').addEventListener('change',function(e){var g=e.target.getAttribute('data-g');if(g===null)return;var j=jobs[g],v=parseInt(e.target.value,10)||0;j.got=Math.min(Math.max(v,0),j.amount);save();render()});
+$('gf').addEventListener('submit',function(e){
+  e.preventDefault();
+  var g=parseInt($('goal').value,10);
+  if(!g||g<1)return;
+  GOAL=g;
+  try{localStorage.setItem(GKEY,String(g))}catch(x){}
+  render();this.reset();
+});
+$('ex').addEventListener('click',function(){
+  var b=$('bk');b.value=JSON.stringify({goal:GOAL,gdate:GDATE,jobs:jobs,clients:clients});b.focus();b.select();
+  var ok=false;try{navigator.clipboard.writeText(b.value).then(function(){$('bm').textContent='اتنسخ. الصقه في ملاحظاتك واحتفظ بيه.'},function(){});ok=true}catch(x){}
+  $('bm').textContent=ok?'بننسخ النص… لو ما اتنسخش انسخه من الخانة بإيدك.':'انسخ النص من الخانة واحفظه في ملاحظاتك.';
+});
+$('im').addEventListener('click',function(){
+  try{
+    var d=JSON.parse($('bk').value);
+    if(!d||!Array.isArray(d.jobs))throw 0;
+    var n=[];
+    d.jobs.forEach(function(j){
+      var a=Number(j.amount);if(!(a>0))return;
+      var g=typeof j.got==='number'?j.got:(j.paid?a:0);
+      n.push({client:String(j.client||'').slice(0,40),phone:String(j.phone||'').slice(0,20),svc:String(j.svc||'').slice(0,60),amount:a,got:Math.min(Math.max(g,0),a),due:String(j.due||''),deliver:String(j.deliver||''),done:!!j.done,pays:Array.isArray(j.pays)?j.pays.map(function(p){return{d:String(p.d||'').slice(0,10),a:Number(p.a)||0,adj:!!p.adj}}):[]});
+    });
+    jobs=n;if(typeof d.gdate==='string'){GDATE=d.gdate.slice(0,10);try{localStorage.setItem(DKEY,GDATE)}catch(x){}}if(Array.isArray(d.clients))clients=d.clients.map(function(c){return{name:String(c.name||'').slice(0,40),phone:String(c.phone||'').slice(0,20),notes:String(c.notes||'').slice(0,500)}}).filter(function(c){return c.name});syncC();saveC();
+    var gl=parseInt(d.goal,10);if(gl>0){GOAL=gl;try{localStorage.setItem(GKEY,String(gl))}catch(x){}}
+    save();render();
+    $('bm').textContent='اتسترجعت '+n.length+' شغلة.';
+  }catch(e){$('bm').textContent='النص مش نسخة صحيحة. انسخها كاملة من أول القوس لآخره.'}
+});
+function td(){var t=new Date();return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())}
+function findC(n){n=String(n).trim().toLowerCase();for(var k=0;k<clients.length;k++)if(clients[k].name.trim().toLowerCase()===n)return k;return -1}
+function saveC(){try{localStorage.setItem(CKEY,JSON.stringify(clients))}catch(e){}}
+function ensureC(o){var n=String(o.client||'').trim();if(!n)return;var k=findC(n);if(k<0)clients.push({name:n,phone:o.phone||'',notes:''});else if(!clients[k].phone&&o.phone)clients[k].phone=o.phone;saveC()}
+function syncC(){jobs.forEach(function(j){ensureC(j)})}
+function renderClients(){
+  var h='',now=td();
+  $('cl').innerHTML=clients.map(function(c){return '<option value="'+esc(c.name)+'">'}).join('');
+  clients.forEach(function(c,k){
+    var js=jobs.filter(function(j){return String(j.client).trim().toLowerCase()===c.name.trim().toLowerCase()}),tot=0,got=0,nd='',nv='';
+    js.forEach(function(j){tot+=j.amount;got+=j.got;if(j.amount>j.got&&j.due&&(!nd||j.due<nd))nd=j.due;if(j.deliver&&j.deliver>=now&&(!nv||j.deliver<nv))nv=j.deliver});
+    var rem=tot-got,ph=(c.phone||'').replace(/[^0-9+]/g,'');
+    h+='<div class="cc"><div class="top"><b>'+esc(c.name)+'</b>'+(js.length?'':'<button class="del" data-cd="'+k+'" aria-label="حذف العميل">×</button>')+'</div>'+
+    '<div class="pr"><div class="pb"><span>دفع</span><b>'+nf.format(got)+' جنيه</b></div><div class="pb r'+(rem<=0?' ok':'')+'"><span>باقي</span><b>'+(rem>0?nf.format(rem)+' جنيه':'خالص')+'</b></div></div><div class="pbar"><i style="width:'+(tot?Math.round(got/tot*100):0)+'%"></i></div><span>'+nf.format(js.length)+' شغلة، إجمالي '+nf.format(tot)+' جنيه</span>'+
+    (nd?'<span'+(nd<now?' class="late"':'')+'>أقرب موعد دفع: '+fd(nd)+'</span>':'')+
+    (nv?'<span>أقرب تسليم: '+fd(nv)+'</span>':'')+
+    '<label class="lb">رقم العميل<input type="tel" inputmode="tel" data-cp="'+k+'" value="'+esc(c.phone||'')+'"></label>'+
+    (ph?'<div><a class="wa" href="tel:'+ph+'">اتصل</a>'+wl({phone:c.phone,client:c.name,svc:'الشغل',due:nd},rem)+'</div>':'')+
+    '<label class="lb">ملاحظات (إيميل، عنوان، أي تفاصيل)<textarea class="nt" data-cn="'+k+'">'+esc(c.notes||'')+'</textarea></label>'+
+    js.map(function(j){var r=j.amount-j.got;return '<div class="cj"><span>'+esc(j.svc)+'</span><span>'+nf.format(j.amount)+(r>0?' (باقي '+nf.format(r)+')':' (خالص)')+'</span></div>'}).join('')+'</div>';
+  });
+  if(!clients.length)h='<div class="empty">كل عميل جديد هتلاقي له كارت هنا بكل بياناته.</div>';
+  $('clist').innerHTML=h;
+}
+$('clist').addEventListener('change',function(e){var p=e.target.getAttribute('data-cp'),n=e.target.getAttribute('data-cn');if(p!==null)clients[p].phone=e.target.value.trim().slice(0,20);else if(n!==null)clients[n].notes=e.target.value.slice(0,500);else return;saveC()});
+$('clist').addEventListener('click',function(e){var d=e.target.getAttribute('data-cd');if(d!==null){clients.splice(d,1);saveC();render()}});
+$('cf').addEventListener('submit',function(e){e.preventDefault();var n=$('cname').value.trim();if(!n)return;var k=findC(n),ph=$('cphone').value.trim(),nt=$('cnotes').value.trim();if(k<0)clients.push({name:n,phone:ph,notes:nt});else{if(ph)clients[k].phone=ph;if(nt)clients[k].notes=nt}saveC();render();this.reset()});
+$('client').addEventListener('change',function(){var k=findC(this.value);if(k>=0&&!$('phone').value&&clients[k].phone)$('phone').value=clients[k].phone});
+function ip(ph){var p=String(ph||'').replace(/\D/g,'');if(!p)return '';if(p.indexOf('00')===0)p=p.slice(2);else if(p.charAt(0)==='0')p='20'+p.slice(1);return p}
+function ml(j,msg,lb){var p=ip(j.phone);if(!p)return '';var m=encodeURIComponent(msg);return '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+p+'?text='+m+'">'+lb+' واتساب</a><a class="wa" href="sms:+'+p+'?&body='+m+'">'+lb+' SMS</a>'}
+function jx(j,i,rem,late){var h='';
+  if(late&&ip(j.phone))h+='<div class="lt"><b>متأخر:</b>'+ml(j,'أهلاً '+j.client+'، عليك باقي '+rem+' جنيه من '+j.svc+' وموعده كان '+fd(j.due)+'. ياريت تسدده في أقرب وقت. شكراً.','تذكير')+'</div>';
+  else if(rem>0)h+=wl(j,rem);
+  if(j.done)h+='<div class="lt"><b>المشروع خلص</b>'+ml(j,'أهلاً '+j.client+'، مشروعك ('+j.svc+') خلص وجاهز. اتفضل استلمه'+(rem>0?' وباقي '+rem+' جنيه':'')+'. شكراً.','إشعار الاستلام')+'</div>';
+  else h+='<button class="tag" data-f="'+i+'">المشروع خلص</button>';
+  return h}
+function cancelEdit(){ed=null;$('f').reset();$('sb').textContent='أضف الشغلة';$('cn').hidden=true}
+$('cn').addEventListener('click',cancelEdit);
+$('sf').addEventListener('change',render);
+$('gdate').addEventListener('change',function(){GDATE=this.value;try{localStorage.setItem(DKEY,GDATE)}catch(x){}render()});
+load();syncC();render();
+})();
+</script>
+</body>
+</html>
